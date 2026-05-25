@@ -1,0 +1,10 @@
+{
+  "key_type": "ECDSA",
+  "curve": "P-256",
+  "purpose": "bidder_signature",
+  "bidder_id": "CORP_B",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEjoYd/dHPmWSUlbPxm9pnEfSOC3CG\ndRee0E6Kzw8d+NYMIopYcpKADIs6AMRcs5leTv7Jfv8ixTblcL1qUaLaPg==\n-----END PUBLIC KEY-----\n",
+  "key_id": "CORP_B_public_001",
+  "valid_from": 1772696350,
+  "valid_until": 2088056350
+}

@@ -1,0 +1,10 @@
+{
+  "key_type": "ECDSA",
+  "curve": "P-256",
+  "purpose": "threshold_party_signature",
+  "party_id": "party_1",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPDBgDuy0XuYwjZ8CFGOedlesIOmb\nd9UENhZrt2EYefuJdqFNRF6uUNRza/tR92gQlhB/WRpnGi5cbWf6mP4+/g==\n-----END PUBLIC KEY-----\n",
+  "key_id": "party_1_public_001",
+  "valid_from": 1772696350,
+  "valid_until": 2088056350
+}

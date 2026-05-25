@@ -1,0 +1,11 @@
+{
+  "key_type": "ECDSA",
+  "curve": "P-256",
+  "purpose": "bidder_signature_private",
+  "bidder_id": "CORP_A",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg2dnqyl++nxP1ReDL\nM/mGB6+c3JbrR48UsJOPzln2pA+hRANCAARIzMY6sJm4m6atCFCXZw3q55xgfqr9\n3bQTm4vWb5+gvGiXjADiM9AuEEh/bqSTiE4+yHMJpmc9Z6O2GZ0ghnIh\n-----END PRIVATE KEY-----\n",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAESMzGOrCZuJumrQhQl2cN6uecYH6q\n/d20E5uL1m+foLxol4wA4jPQLhBIf26kk4hOPshzCaZnPWejthmdIIZyIQ==\n-----END PUBLIC KEY-----\n",
+  "key_id": "CORP_A_private_001",
+  "valid_from": 1772696350,
+  "valid_until": 2088056350
+}

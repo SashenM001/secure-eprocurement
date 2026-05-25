@@ -1,0 +1,11 @@
+{
+  "key_type": "ECDSA",
+  "curve": "P-256",
+  "purpose": "threshold_party_signature_private",
+  "party_id": "party_3",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgjJ8qmOg5m901d23P\nqk44CPNOQmMb6hVtMUKQf6p9RH+hRANCAASnEyc2bhITdIA5R2eLDyElFyud+8CE\nadqIHVTCLGAbwPa1YGTd6If78T8OMSc7GawKr92D5UToHSHE2Po+Uwaq\n-----END PRIVATE KEY-----\n",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEpxMnNm4SE3SAOUdniw8hJRcrnfvA\nhGnaiB1UwixgG8D2tWBk3eiH+/E/DjEnOxmsCq/dg+VE6B0hxNj6PlMGqg==\n-----END PUBLIC KEY-----\n",
+  "key_id": "party_3_private_001",
+  "valid_from": 1772696350,
+  "valid_until": 2088056350
+}

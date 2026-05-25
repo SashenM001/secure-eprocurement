@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSePS — Secure e-Procurement Dashboard</title>
+    <meta name="description" content="Cryptographically Secure Government e-Procurement System Management Dashboard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/frontend/styles.css">
+</head>
+
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M9 12l2 2 4-4" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>CSePS</h1>
+                    <span class="subtitle">Cryptographically Secure e-Procurement</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="health-indicator" id="health-badge">
+                <span class="health-dot"></span>
+                <span class="health-text">Checking...</span>
+            </div>
+            <div class="server-time" id="server-time">--:--:--</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <button class="nav-tab active" data-tab="dashboard" id="nav-dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+            </svg>
+            Dashboard
+        </button>
+        <button class="nav-tab" data-tab="submit" id="nav-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+            Submit Bid
+        </button>
+        <button class="nav-tab" data-tab="bids" id="nav-bids">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+            </svg>
+            Bids
+        </button>
+        <button class="nav-tab" data-tab="verify" id="nav-verify">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Verification
+        </button>
+        <button class="nav-tab" data-tab="open" id="nav-open">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+            </svg>
+            Open Bids
+        </button>
+        <button class="nav-tab" data-tab="ledger" id="nav-ledger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <line x1="3" y1="6" x2="3.01" y2="6" />
+                <line x1="3" y1="12" x2="3.01" y2="12" />
+                <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            Ledger
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <!-- ===== DASHBOARD TAB ===== -->
+        <section class="tab-content active" id="tab-dashboard">
+            <div class="section-header">
+                <h2>System Dashboard</h2>
+                <div class="section-actions">
+                    <button class="btn btn-primary" onclick="initSystem()" id="btn-init">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Initialize System
+                    </button>
+                    <button class="btn btn-ghost" onclick="refreshDashboard()" id="btn-refresh">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: var(--teal)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">System Status</span>
+                        <span class="stat-value" id="stat-status">--</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: var(--cyan)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Bids</span>
+                        <span class="stat-value" id="stat-bids">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: var(--purple)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Unique Bidders</span>
+                        <span class="stat-value" id="stat-bidders">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: var(--gold)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                            <line x1="1" y1="10" x2="23" y2="10" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Ledger Entries</span>
+                        <span class="stat-value" id="stat-ledger">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crypto Config & Key Status -->
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔐 Cryptography Configuration</h3>
+                    </div>
+                    <div class="card-body" id="crypto-config">
+                        <div class="config-loading">Loading...</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔑 Key & Share Status</h3>
+                    </div>
+                    <div class="card-body" id="key-status">
+                        <div class="config-loading">Loading...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SUBMIT BID TAB ===== -->
+        <section class="tab-content" id="tab-submit">
+            <div class="section-header">
+                <h2>Submit New Bid</h2>
+            </div>
+
+            <div class="form-container">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h3>📝 Bid Submission Form</h3>
+                        <span class="badge badge-info">Encrypted & Signed</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="bid-form" onsubmit="submitBid(event)">
+                            <div class="form-group">
+                                <label for="bidder-id">Bidder ID</label>
+                                <select id="bidder-id" required>
+                                    <option value="">Select bidder...</option>
+                                    <option value="CORP_A">CORP_A</option>
+                                    <option value="CORP_B">CORP_B</option>
+                                    <option value="CORP_C">CORP_C</option>
+                                </select>
+                                <span class="form-hint">Select the corporation submitting the bid</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bid-amount">Bid Amount (LKR)</label>
+                                <div class="input-with-prefix">
+                                    <span class="input-prefix">LKR</span>
+                                    <input type="number" id="bid-amount" placeholder="500000" min="1" step="0.01"
+                                        required>
+                                </div>
+                                <span class="form-hint">Enter the bid amount in Sri Lankan Rupees</span>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="bid-description">Description (Optional)</label>
+                                <textarea id="bid-description" rows="3"
+                                    placeholder="Project description, category, notes..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-bid">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                    Encrypt & Submit Bid
+                                </button>
+                                <button type="reset" class="btn btn-ghost">Clear Form</button>
+                            </div>
+                        </form>
+
+                        <!-- Submission Flow -->
+                        <div class="submission-flow" id="submission-flow" style="display:none;">
+                            <h4>Submission Pipeline</h4>
+                            <div class="pipeline">
+                                <div class="pipeline-step" id="step-encrypt">
+                                    <div class="step-icon">🔒</div>
+                                    <div class="step-text">ECIES Encrypt</div>
+                                </div>
+                                <div class="pipeline-arrow">→</div>
+                                <div class="pipeline-step" id="step-sign">
+                                    <div class="step-icon">✍️</div>
+                                    <div class="step-text">ECDSA Sign</div>
+                                </div>
+                                <div class="pipeline-arrow">→</div>
+                                <div class="pipeline-step" id="step-ledger">
+                                    <div class="step-icon">📋</div>
+                                    <div class="step-text">Ledger Entry</div>
+                                </div>
+                                <div class="pipeline-arrow">→</div>
+                                <div class="pipeline-step" id="step-done">
+                                    <div class="step-icon">✅</div>
+                                    <div class="step-text">Complete</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BIDS LIST TAB ===== -->
+        <section class="tab-content" id="tab-bids">
+            <div class="section-header">
+                <h2>Submitted Bids</h2>
+                <div class="section-actions">
+                    <button class="btn btn-ghost" onclick="loadBids()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Refresh
+                    </button>
+                    <button class="btn btn-danger" onclick="resetBids()" id="btn-reset">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        </svg>
+                        Reset All
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body table-container">
+                    <table class="data-table" id="bids-table">
+                        <thead>
+                            <tr>
+                                <th>Bid ID</th>
+                                <th>Bidder</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bids-tbody">
+                            <tr>
+                                <td colspan="5" class="empty-state">No bids submitted yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== VERIFICATION TAB ===== -->
+        <section class="tab-content" id="tab-verify">
+            <div class="section-header">
+                <h2>Verification & Audit</h2>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔏 Signature Verification</h3>
+                        <button class="btn btn-primary btn-sm" onclick="verifySignatures()" id="btn-verify-sig">
+                            Verify All Signatures
+                        </button>
+                    </div>
+                    <div class="card-body" id="sig-results">
+                        <div class="empty-state-text">Click "Verify All Signatures" to check bid authenticity</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🔗 Ledger Integrity Audit</h3>
+                        <button class="btn btn-primary btn-sm" onclick="auditLedger()" id="btn-audit">
+                            Audit Ledger
+                        </button>
+                    </div>
+                    <div class="card-body" id="audit-results">
+                        <div class="empty-state-text">Click "Audit Ledger" to verify hash chain integrity</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===== OPEN BIDS TAB ===== -->
+        <section class="tab-content" id="tab-open">
+            <div class="section-header">
+                <h2>Open Bids (Threshold Decryption)</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>🔓 Threshold Decryption Panel</h3>
+                    <span class="badge badge-warning">Requires 2-of-3 Shares</span>
+                </div>
+                <div class="card-body">
+                    <div class="open-form" id="threshold-shares-form">
+                        <p class="form-hint" style="margin-bottom: 15px;">Please paste at least 2 Shamir shares (JSON
+                            format) below to reconstruct the government's decryption key.</p>
+
+                        <div class="form-group">
+                            <label for="share-1">Share 1 (JSON)</label>
+                            <textarea id="share-1" rows="3" placeholder='{"x": 1, "y": "..."}' class="code-textarea"
+                                style="font-family: monospace; font-size: 13px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label for="share-2">Share 2 (JSON)</label>
+                            <textarea id="share-2" rows="3" placeholder='{"x": 2, "y": "..."}' class="code-textarea"
+                                style="font-family: monospace; font-size: 13px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);"></textarea>
+                        </div>
+                        <div class="form-group" style="margin-top: 10px;">
+                            <label for="share-3">Share 3 (JSON) - Optional</label>
+                            <textarea id="share-3" rows="3" placeholder='{"x": 3, "y": "..."}' class="code-textarea"
+                                style="font-family: monospace; font-size: 13px; width: 100%; padding: 8px; border-radius: 4px; border: 1px solid var(--border-color);"></textarea>
+                        </div>
+
+                        <div class="form-group inline-group"
+                            style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                            <label for="open-deadline" style="margin-top: 8px;">Open bids with deadline before:</label>
+                            <input type="datetime-local" id="open-deadline">
+                            <button class="btn btn-primary" onclick="openBids()" id="btn-open-bids">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                                </svg>
+                                Decrypt & Open
+                            </button>
+                            <button class="btn btn-ghost" onclick="openBidsPast()" id="btn-open-past"
+                                title="Open all bids with past deadlines">
+                                Open All Past
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Opening Results -->
+                    <div id="open-results" style="display:none;">
+                        <div class="results-summary" id="open-summary"></div>
+                        <table class="data-table" id="open-table">
+                            <thead>
+                                <tr>
+                                    <th>Bid ID</th>
+                                    <th>Bidder</th>
+                                    <th>Amount (LKR)</th>
+                                    <th>Signature</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="open-tbody">
+                            </tbody>
+                        </table>
+                        <div class="winner-card" id="winner-card" style="display:none;">
+                            <div class="winner-badge">🏆 Lowest Bidder (Winner)</div>
+                            <div class="winner-details" id="winner-details"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LEDGER TAB ===== -->
+        <section class="tab-content" id="tab-ledger">
+            <div class="section-header">
+                <h2>Ledger Explorer</h2>
+                <div class="section-actions">
+                    <button class="btn btn-ghost" onclick="loadLedger()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="23 4 23 10 17 10" />
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                        </svg>
+                        Refresh
+                    </button>
+                    <button class="btn btn-ghost" onclick="exportLedger()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Export JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ledger Stats -->
+            <div class="ledger-stats-bar" id="ledger-stats-bar">
+                <div class="ledger-stat">
+                    <span class="ls-label">Entries</span>
+                    <span class="ls-value" id="ls-entries">0</span>
+                </div>
+                <div class="ledger-stat">
+                    <span class="ls-label">Bidders</span>
+                    <span class="ls-value" id="ls-bidders">0</span>
+                </div>
+                <div class="ledger-stat">
+                    <span class="ls-label">Integrity</span>
+                    <span class="ls-value" id="ls-integrity">--</span>
+                </div>
+                <div class="ledger-stat">
+                    <span class="ls-label">Chain Root</span>
+                    <span class="ls-value mono" id="ls-root">--</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body table-container">
+                    <table class="data-table" id="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Timestamp</th>
+                                <th>Bid ID</th>
+                                <th>Bidder</th>
+                                <th>Bid Hash</th>
+                                <th>Entry Hash</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledger-tbody">
+                            <tr>
+                                <td colspan="6" class="empty-state">No ledger entries yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <span>CSePS v1.0 — Cryptographically Secure e-Procurement System</span>
+        <span>ECDSA P-256 · ECIES · Shamir (2,3) · SHA-256</span>
+    </footer>
+
+    <dialog id="shares-modal"
+        style="border: none; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 20px; max-width: 600px; width: 90%;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 15px;">
+            <h3 style="margin: 0; color: #b71c1c;">⚠️ Save Your Government Key Shares</h3>
+            <button onclick="document.getElementById('shares-modal').close()"
+                style="background: none; border: none; font-size: 20px; cursor: pointer;">&times;</button>
+        </div>
+        <p>The system has generated a <strong>2-of-3 threshold key</strong> for decrypting bids. For security reasons,
+            the full key is <strong>never stored</strong>.</p>
+        <p>Please safely store the following components. You will need to manually paste <strong>at least two</strong>
+            of these shares to decrypt bids later.</p>
+        <div id="shares-modal-content"
+            style="background: #f4f6f8; padding: 10px; border-radius: 4px; overflow-x: auto; max-height: 300px;">
+        </div>
+        <div style="margin-top: 15px; text-align: right;">
+            <button class="btn btn-primary" onclick="document.getElementById('shares-modal').close()">I have saved
+                them</button>
+        </div>
+    </dialog>
+
+    <script src="/frontend/app.js"></script>
+</body>
+
+</html>
